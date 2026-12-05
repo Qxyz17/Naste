@@ -62,7 +62,7 @@ abstract class Client : ClientListener, MinecraftInstance {
     fun connect() {
         onConnect()
 
-        val uri = URI("wss://chat.naste.net:7886/ws")
+        val uri = URI("wss://chat.liquidbounce.net:7886/ws")
 
         val ssl = uri.scheme.equals("wss", true)
         val sslContext = if (ssl) SslContext.newClientContext(InsecureTrustManagerFactory.INSTANCE) else null

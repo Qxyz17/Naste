@@ -1050,7 +1050,7 @@ object GrimVelocity : Module("GrimVelocity", Category.NASTE) {
         val player = mc.thePlayer ?: return@handler
 
         if (mode == "GrimC03") {
-            // Timer Abuse (https://github.com/naste/Naste/issues/2519)
+            // Timer Abuse (https://github.com/CCBlueX/LiquidBounce/issues/2519)
             if (timerTicks > 0 && mc.timer.timerSpeed <= 1) {
                 val timerSpeed = 0.8f + (0.2f * (20 - timerTicks) / 20)
                 mc.timer.timerSpeed = timerSpeed.coerceAtMost(1f)

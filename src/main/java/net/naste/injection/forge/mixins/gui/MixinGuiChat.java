@@ -102,7 +102,7 @@ public abstract class MixinGuiChat extends MixinGuiScreen {
 
     /**
      * Add this callback, to check if the User complete a Playername or a Naste command.
-     * To fix this bug: https://github.com/Naste/Naste1.8-Issues/issues/3795
+     * To fix this bug: https://github.com/CCBlueX/LiquidBounce1.8-Issues/issues/3795
      *
      * @author derech1e
      */

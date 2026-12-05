@@ -148,7 +148,7 @@ class GuiMainMenu : AbstractScreen() {
         
                 §9Upgrade to Naste Nextgen today for a better experience!§r
             """.trimIndent())
-            button("§aDownload Nextgen") { MiscUtils.showURL("https://naste.net/download") }
+            button("§aDownload Nextgen") { MiscUtils.showURL("https://liquidbounce.net/download") }
             button("§eInstallation Tutorial") { MiscUtils.showURL("https://www.youtube.com/watch?v=i_r1i4m-NZc") }
             onClose {
                 popup = null

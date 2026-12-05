@@ -62,10 +62,10 @@ object ServerUtils : MinecraftInstance {
      * Hides sensitive information from NasteProxy addresses.
      */
     fun hideSensitiveInformation(address: String): String {
-        return if (address.contains(".naste.net")) {
-            "<redacted>.naste.net"
-        } else if (address.contains(".nasteproxy.net")) {
-            "<redacted>.nasteproxy.net"
+        return if (address.contains(".liquidbounce.net")) {
+            "<redacted>.liquidbounce.net"
+        } else if (address.contains(".liquidbounceproxy.net")) {
+            "<redacted>.liquidbounceproxy.net"
         } else {
             address.split(":")[0]
         }

@@ -117,12 +117,12 @@ class GuiScripts(private val prevGui: GuiScreen) : AbstractScreen() {
             }
 
             5 -> try {
-                MiscUtils.showURL("https://github.com/Naste/Documentation/blob/master/md/scriptapi_v2/getting_started.md")
+                MiscUtils.showURL("https://github.com/CCBlueX/LiquidBounce-Documentation/blob/master/md/scriptapi_v2/getting_started.md")
             } catch (e: Exception) {
                 LOGGER.error("Something went wrong while trying to open the web scripts docs.", e)
                 MiscUtils.showMessageDialog(
                     "Scripts Error | Manual Link",
-                    "github.com/Naste/Documentation/blob/master/md/scriptapi_v2/getting_started.md"
+                    "github.com/CCBlueX/LiquidBounce-Documentation/blob/master/md/scriptapi_v2/getting_started.md"
                 )
             }
 

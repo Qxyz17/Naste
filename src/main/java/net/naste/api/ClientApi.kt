@@ -13,7 +13,7 @@ import java.util.concurrent.TimeUnit
 
 private const val HARD_CODED_BRANCH = "legacy"
 
-private const val API_V1_ENDPOINT = "https://api.naste.net/api/v1"
+private const val API_V1_ENDPOINT = "https://api.liquidbounce.net/api/v1"
 
 
 /**

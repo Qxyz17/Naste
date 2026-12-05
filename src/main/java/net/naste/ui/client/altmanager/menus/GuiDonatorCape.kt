@@ -158,7 +158,7 @@ class GuiDonatorCape(private val prevGui: GuiAltManager) : AbstractScreen() {
                     CapeService.logout()
                     status = "§aSuccessfully logged out"
                 } else {
-                    MiscUtils.showURL("https://donate.naste.net")
+                    MiscUtils.showURL("https://liquidbounce.net/donate")
                 }
             }
         }

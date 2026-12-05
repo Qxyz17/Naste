@@ -31,7 +31,7 @@ import net.minecraft.world.World
  * https://github.com/shxp3/CrossSine/blob/main/src/main/java/net/naste/features/module/modules/movement/flights/ncp/LatestNCP.java
  *
  * Modified by @Eclipses and mixed with code from NextGen:
- * https://github.com/naste/Naste/blob/nextgen/src/main/kotlin/net/naste/features/module/modules/movement/fly/modes/specific/FlyNcpClip.kt
+ * https://github.com/CCBlueX/LiquidBounce/blob/nextgen/src/main/kotlin/net/naste/features/module/modules/movement/fly/modes/specific/FlyNcpClip.kt
  *
  * NOTE (Before using this fly mode, READ THIS):
  * Caution: Prolonged flying over long distances is not recommended.

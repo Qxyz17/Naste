@@ -24,7 +24,7 @@ object ClientUpdate {
     }
 
     fun reloadNewestVersion() {
-        // https://api.naste.net/api/v1/version/builds/legacy
+        // https://api.liquidbounce.net/api/v1/version/builds/legacy
         try {
             newestVersion = ClientApi.getNewestBuild(release = !IN_DEV)
         } catch (e: Exception) {

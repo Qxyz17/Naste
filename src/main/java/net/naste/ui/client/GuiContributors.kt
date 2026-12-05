@@ -175,7 +175,7 @@ class GuiContributors(private val prevGui: GuiScreen) : AbstractScreen() {
     private fun loadCredits() {
         try {
             val gitHubContributors = HttpClient.get(
-                "https://api.github.com/repos/Naste/Naste/stats/contributors"
+                "https://api.github.com/repos/CCBlueX/LiquidBounce/stats/contributors"
             ).jsonBody<Array<GitHubContributor>>() ?: run {
                 failed = true
                 return
@@ -183,7 +183,7 @@ class GuiContributors(private val prevGui: GuiScreen) : AbstractScreen() {
 
             // Note: this API is not available in China
             val additionalInformation = HttpClient.get(
-                "https://raw.githubusercontent.com/Naste/NasteCloud/master/Naste/contributors.json"
+                "https://raw.githubusercontent.com/CCBlueX/LiquidBounceCloud/master/LiquidBounce/contributors.json"
             ).jsonBody<Map<String, ContributorInformation>>() ?: emptyMap()
 
             val credits = ArrayList<Credit>(gitHubContributors.size)

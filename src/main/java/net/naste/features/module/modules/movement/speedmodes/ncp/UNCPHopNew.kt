@@ -17,7 +17,7 @@ import net.minecraft.potion.Potion
 * Working on UNCP/NCP & Verus b3896/b3901
 * Tested on: eu.loyisa.cn, anticheat-test.com
 * Credit: @larryngton
-* https://github.com/naste/Naste/pull/3798/files
+* https://github.com/CCBlueX/LiquidBounce/pull/3798/files
 */
 object UNCPHopNew : SpeedMode("UNCPHopNew") {
 
