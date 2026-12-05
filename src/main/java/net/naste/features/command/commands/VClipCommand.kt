@@ -1,0 +1,32 @@
+/*
+ * Naste
+ * A mixin-based injection client for Minecraft Forge 1.8.9.
+ */
+package net.naste.features.command.commands
+
+import net.naste.features.command.Command
+
+object VClipCommand : Command("vclip") {
+    /**
+     * Execute commands with provided [args]
+     */
+    override fun execute(args: Array<String>) {
+        if (args.size > 1) {
+            try {
+                val y = args[1].toDouble()
+                val player = mc.thePlayer ?: return
+
+                val entity = if (player.isRiding) player.ridingEntity else player
+
+                entity.setPosition(entity.posX, entity.posY + y, entity.posZ)
+                chat("You were teleported.")
+            } catch (ex: NumberFormatException) {
+                chatSyntaxError()
+            }
+
+            return
+        }
+
+        chatSyntax("vclip <value>")
+    }
+}

@@ -1,0 +1,17 @@
+/*
+ * Naste
+ * A mixin-based injection client for Minecraft Forge 1.8.9.
+ */
+package net.naste.features.module.modules.movement.longjumpmodes.aac
+
+import net.naste.features.module.modules.movement.longjumpmodes.LongJumpMode
+import net.naste.utils.movement.MovementUtils
+
+object AACv2 : LongJumpMode("AACv2") {
+    override fun onUpdate() {
+        mc.thePlayer.jumpMovementFactor = 0.09f
+        mc.thePlayer.motionY += 0.01320999999999999
+        mc.thePlayer.jumpMovementFactor = 0.08f
+        MovementUtils.strafe()
+    }
+}

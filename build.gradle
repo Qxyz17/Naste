@@ -1,0 +1,220 @@
+/*
+ * Naste — Naste legacy (1.8.9) fork.
+ *
+ * ForgeGradle 2.x does not run on Gradle 6+, so we use the Naste fork of it
+ * (com.github.ccbluex:ForgeGradle). JitPack publishes that fork with a POM whose
+ * <version> does not match the requested commit tag, which makes Gradle reject the
+ * component ("inconsistent module metadata"). We therefore resolve it artifact-only
+ * and declare its classpath dependencies explicitly below.
+ */
+
+buildscript {
+    repositories {
+        mavenCentral()
+        maven { url = "https://maven.minecraftforge.net/" }
+        maven { url = "https://repo.spongepowered.org/repository/maven-public/" }
+        maven {
+            name = "jitpack-artifact-only"
+            url = "https://jitpack.io/"
+            content { includeGroup "com.github.ccbluex" }
+            metadataSources { artifact() }
+        }
+        maven { url = "https://jitpack.io/" }
+    }
+
+    dependencies {
+        classpath "com.github.ccbluex:ForgeGradle:${forgegradle_version}"
+
+        // ForgeGradle runtime dependencies (normally pulled from its POM)
+        classpath "org.ow2.asm:asm-debug-all:5.0.3"
+        classpath "com.google.guava:guava:18.0"
+        classpath "net.sf.opencsv:opencsv:2.3"
+        classpath "com.cloudbees:diff4j:1.1"
+        classpath "com.github.abrarsyed.jastyle:jAstyle:1.3"
+        classpath "net.sf.trove4j:trove4j:2.1.0"
+        classpath "com.github.jponge:lzma-java:1.3"
+        classpath "com.nothome:javaxdelta:2.0.1"
+        classpath "com.google.code.gson:gson:2.2.4"
+        classpath "com.github.tony19:named-regexp:0.2.3"
+        classpath "net.minecraftforge:fernflower:2.0-SNAPSHOT"
+        classpath "org.apache.httpcomponents:httpclient:4.3.3"
+        classpath "org.apache.httpcomponents:httpmime:4.3.3"
+
+        // Mixin annotation processor plugin
+        classpath "com.github.xcfrg:mixingradle:${mixingradle_version}"
+    }
+}
+
+plugins {
+    id "java"
+    id "idea"
+    id "org.jetbrains.kotlin.jvm" version "${kotlin_version}"
+    id "com.github.johnrengelman.shadow" version "6.1.0"
+}
+
+apply plugin: "net.minecraftforge.gradle.forge"
+apply plugin: "org.spongepowered.mixin"
+
+repositories {
+    mavenLocal()
+    mavenCentral()
+    maven { url = "https://repo.spongepowered.org/repository/maven-public/" }
+    maven { url = "https://jitpack.io/" }
+    maven { url = "https://maven.minecraftforge.net/" }
+}
+
+archivesBaseName = project.archives_base_name
+version = project.mod_version
+group = project.maven_group
+
+sourceCompatibility = targetCompatibility = 1.8
+compileJava.options.encoding = "UTF-8"
+
+compileKotlin {
+    kotlinOptions {
+        jvmTarget = "1.8"
+    }
+}
+
+minecraft {
+    version = "1.8.9-11.15.1.2318-1.8.9"
+    runDir = "run"
+    mappings = "stable_22"
+    makeObfSourceJar = false
+    clientJvmArgs += [
+            "-Dfml.coreMods.load=net.naste.injection.forge.MixinLoader",
+            "-Xmx4096m",
+            "-Xms1024m",
+            "-Ddev-mode"
+    ]
+}
+
+configurations {
+    runtimeOnly.canBeResolved = true
+}
+
+dependencies {
+    // Mixin runtime + annotation processor
+    implementation("org.spongepowered:mixin:0.7.11-SNAPSHOT") {
+        transitive = false
+        exclude module: "guava"
+        exclude module: "commons-io"
+        exclude module: "gson"
+        exclude module: "launchwrapper"
+        exclude module: "log4j-core"
+        exclude module: "slf4j-api"
+    }
+    annotationProcessor("org.spongepowered:mixin:0.7.11-SNAPSHOT")
+
+    // Rich presence
+    implementation "com.jagrosh:DiscordIPC:0.4"
+
+    // Alt manager
+    implementation("com.github.CCBlueX:Elixir:1.2.6") {
+        exclude module: "kotlin-stdlib"
+        exclude module: "authlib"
+    }
+    implementation 'com.github.TheAltening:TheAltening4j:d0771f42d3'
+    implementation 'com.github.TheAltening:API-Java-AuthLib:63a9702615'
+
+    // Charts (HUD / debug graphs)
+    implementation "org.knowm.xchart:xchart:3.8.8"
+
+    // HTTP client
+    implementation("com.squareup.okhttp3:okhttp:5.0.0-alpha.14") {
+        exclude module: "kotlin-stdlib"
+    }
+
+    // Kotlin
+    implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk8:${kotlin_version}"
+    implementation "org.jetbrains.kotlinx:kotlinx-coroutines-core:${kotlin_coroutines_version}"
+    implementation "org.jetbrains.kotlinx:kotlinx-coroutines-test:${kotlin_coroutines_version}"
+
+    // Swing LookAndFeel
+    implementation "com.formdev:flatlaf:3.5.4"
+
+    // Image filters (background blur)
+    implementation "com.jhlabs:filters:2.0.235-1"
+
+    // JSON (embedded config / alt payloads)
+    implementation "org.json:json:20240303"
+
+    // Local jars, drop anything custom in here
+    implementation fileTree(include: ["*.jar"], dir: "libs")
+}
+
+shadowJar {
+    archiveClassifier.set("")
+    duplicatesStrategy DuplicatesStrategy.EXCLUDE
+
+    exclude "LICENSE.txt"
+
+    exclude "META-INF/maven/**"
+    exclude "META-INF/versions/**"
+    exclude "module-info.class"
+
+    exclude "org/apache/log4j/**"
+    exclude "org/apache/commons/**"
+    exclude "org/junit/**"
+}
+
+processResources {
+    inputs.property "version", project.version
+    inputs.property "mcversion", project.minecraft.version
+
+    filesMatching("mcmod.info") {
+        expand "version": project.version, "mcversion": project.minecraft.version
+    }
+
+    rename "(.+_at.cfg)", "META-INF/\$1"
+}
+
+task moveResources {
+    doLast {
+        copy {
+            from "${buildDir}/resources/main"
+            into "${buildDir}/classes/java"
+        }
+    }
+}
+
+moveResources.dependsOn(processResources)
+classes.dependsOn(moveResources)
+
+jar {
+    manifest.attributes(
+            "FMLCorePlugin": "net.naste.injection.forge.MixinLoader",
+            "FMLCorePluginContainsFMLMod": true,
+            "ForceLoadAsMod": true,
+            "MixinConfigs": "naste.forge.mixins.json",
+            "ModSide": "CLIENT",
+            "TweakClass": "org.spongepowered.asm.launch.MixinTweaker",
+            "TweakOrder": "0",
+            "FMLAT": "naste_at.cfg",
+            "Main-Class": "net.naste.instruction.NasteInstructionKt"
+    )
+
+    enabled = false
+}
+
+mixin {
+    disableRefMapWarning = true
+    defaultObfuscationEnv searge
+    add sourceSets.main, "naste.mixins.refmap.json"
+}
+
+reobf {
+    shadowJar {
+        mappingType = "SEARGE"
+    }
+}
+
+jar.dependsOn("shadowJar")
+tasks.reobfShadowJar.mustRunAfter shadowJar
+
+task copyZipInclude(type: Copy) {
+    from 'zip_include/'
+    into 'build/libs/zip'
+}
+
+build.dependsOn copyZipInclude

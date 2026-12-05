@@ -1,0 +1,36 @@
+/*
+ * Naste
+ * A mixin-based injection client for Minecraft Forge 1.8.9.
+ */
+package net.naste.injection.forge.mixins.block;
+
+import net.naste.features.module.modules.movement.NoSlow;
+import net.naste.features.module.modules.world.Liquids;
+import net.minecraft.block.BlockLiquid;
+import net.minecraft.util.Vec3;
+import net.minecraftforge.fml.relauncher.Side;
+import net.minecraftforge.fml.relauncher.SideOnly;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
+@SideOnly(Side.CLIENT)
+@Mixin(BlockLiquid.class)
+public class MixinBlockLiquid {
+
+    @Inject(method = "canCollideCheck", at = @At("HEAD"), cancellable = true)
+    private void onCollideCheck(CallbackInfoReturnable<Boolean> callbackInfoReturnable) {
+        if (Liquids.INSTANCE.handleEvents())
+            callbackInfoReturnable.setReturnValue(true);
+    }
+
+    @Inject(method = "modifyAcceleration", at = @At("HEAD"), cancellable = true)
+    private void onModifyAcceleration(CallbackInfoReturnable<Vec3> callbackInfoReturnable) {
+        final NoSlow noSlow = NoSlow.INSTANCE;
+
+        if (noSlow.handleEvents() && noSlow.getNastePush()) {
+            callbackInfoReturnable.setReturnValue(new Vec3(0, 0, 0));
+        }
+    }
+}

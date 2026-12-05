@@ -1,0 +1,20 @@
+/*
+ * Naste
+ * A mixin-based injection client for Minecraft Forge 1.8.9.
+ */
+package net.naste.features.module.modules.movement.nowebmodes.aac
+
+import net.naste.features.module.modules.movement.nowebmodes.NoWebMode
+
+object AAC : NoWebMode("AAC") {
+    override fun onUpdate() {
+        if (!mc.thePlayer.isInWeb) {
+            return
+        }
+
+        mc.thePlayer.jumpMovementFactor = 0.59f
+
+        if (!mc.gameSettings.keyBindSneak.isKeyDown)
+            mc.thePlayer.motionY = 0.0
+    }
+}

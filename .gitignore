@@ -1,0 +1,29 @@
+# Gradle
+.gradle/
+.kotlin/
+build/
+out/
+!gradle/wrapper/gradle-wrapper.jar
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+
+# Minecraft run dir
+run/
+run-*/
+
+# Local jars (keep the folder, ignore the contents)
+libs/*.jar
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Logs
+*.log
+hs_err_pid*
+replay_pid*
